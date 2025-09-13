@@ -1,0 +1,14 @@
+# Ignorar pasta do backend e ambiente virtual
+back/
+venv/
+.venv/
+
+# Cache Python (caso escape algo do back)
+__pycache__/
+*.pyc
+
+# Node modules do frontend
+node_modules/
+
+# Logs e temporários
+*.log

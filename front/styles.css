@@ -1,0 +1,959 @@
+/* Estilos globais */
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f0f2f5;
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Estilo do Cabeçalho */
+.global-header {
+    width: 100%;
+    padding: 10px 40px;
+    background-color: #ffffff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    box-sizing: border-box;
+}
+
+.social-links a {
+    margin: 0 8px;
+    text-decoration: none;
+    font-weight: bold;
+    color: #555;
+}
+
+.nav-links a {
+    margin: 0 12px;
+    text-decoration: none;
+    color: #007bff;
+}
+
+/* Container principal do Login */
+.login-container {
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.login-box {
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    text-align: center;
+    width: 100%;
+    max-width: 400px;
+}
+
+.login-box h1 {
+    font-size: 48px;
+    color: #007bff;
+    margin-top: 0;
+    margin-bottom: 30px;
+}
+
+/* Estilos do Formulário */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.input-group {
+    text-align: left;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+    color: #555;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-size: 16px;
+}
+
+button {
+    background-color: #007bff;
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background-color 0.2s;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+
+/* Link "Esqueceu a senha" e área de mensagens */
+.forgot-password-link {
+    display: block;
+    margin-top: 15px;
+    font-size: 14px;
+    color: #007bff;
+    text-decoration: none;
+}
+
+.message-area {
+    margin-top: 20px;
+    color: #dc3545; /* Vermelho para erros */
+    font-weight: 500;
+}
+
+/* --- Estilos do Dashboard --- */
+.dashboard-container {
+    padding: 20px 40px;
+}
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #fff;
+    padding: 15px 25px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+}
+
+.welcome-area {
+    display: flex;
+    align-items: center;
+    gap: 15px; /* Espaço entre a mensagem de olá e o link de sair */
+}
+
+.welcome-area h2 {
+    margin: 0; /* Remove margem padrão do h2 para alinhar melhor */
+}
+
+.logout-link {
+    font-size: 16px;
+    font-weight: 500;
+    color: #dc3545; /* Um vermelho para indicar uma ação de saída */
+    text-decoration: none;
+    transition: opacity 0.2s;
+}
+
+.logout-link:hover {
+    text-decoration: underline;
+    opacity: 0.8;
+}
+
+.main-menu {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 colunas */
+    gap: 25px; /* Espaçamento entre os botões */
+    text-align: center;
+}
+
+.menu-button {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.menu-button:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+}
+
+.menu-button-icon-placeholder {
+    height: 60px; /* Espaço para o ícone/imagem */
+    width: 60px;
+    background-color: #f0f2f5;
+    border-radius: 50%; /* Deixa o placeholder redondo */
+    margin: 0 auto 15px;
+}
+
+.menu-button h3 {
+    margin: 0;
+    color: #007bff;
+    font-size: 18px;
+}
+
+/* Estilo para os links do menu do dashboard */
+a.menu-link {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* --- Estilos da Página de Mesas --- */
+.mesas-container {
+    padding: 20px 40px;
+}
+
+.mesas-container h1 {
+    margin-bottom: 25px;
+    color: #333;
+}
+
+.mesas-grid {
+    display: grid;
+    /* Cria colunas flexíveis que tentam ter 220px de largura */
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.mesa-card {
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    border-left: 6px solid #6c757d; /* Cinza padrão */
+    transition: transform 0.2s;
+}
+.mesa-card:hover {
+    transform: translateY(-3px);
+}
+
+.mesa-card h2 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    color: #333;
+}
+.mesa-card p {
+    margin: 5px 0;
+    color: #555;
+}
+
+.mesa-status {
+    margin-top: 15px;
+    text-align: right;
+    text-transform: capitalize;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+/* Cores dinâmicas baseadas no status da mesa */
+.mesa-card.status-disponivel { border-left-color: #28a745; } /* Verde */
+.mesa-card.status-disponivel .mesa-status { color: #28a745; }
+
+.mesa-card.status-ocupada { border-left-color: #dc3545; } /* Vermelho */
+.mesa-card.status-ocupada .mesa-status { color: #dc3545; }
+
+.mesa-card.status-suja { border-left-color: #ffc107; } /* Amarelo */
+.mesa-card.status-suja .mesa-status { color: #ffc107; }
+
+.mesa-card.status-reservada { border-left-color: #17a2b8; }
+.mesa-card.status-reservada .mesa-status { color: #17a2b8; }
+
+/* --- Estilos dos Botões de Ação das Mesas --- */
+.mesa-actions {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #eee;
+    display: flex;
+    flex-wrap: wrap; /* Permite que os botões quebrem a linha em telas menores */
+    gap: 8px; /* Espaçamento entre os botões */
+}
+
+.action-btn {
+    flex-grow: 1; /* Faz os botões ocuparem o espaço disponível */
+    padding: 8px 10px;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    font-weight: 500;
+    cursor: pointer;
+    transition: opacity 0.2s;
+    font-size: 13px;
+    text-align: center;
+}
+
+.action-btn:hover {
+    opacity: 0.85;
+}
+
+.btn-ocupar { background-color: #dc3545; } /* Vermelho */
+.btn-liberar { background-color: #28a745; } /* Verde */
+.btn-sujar { background-color: #ffc107; color: #333; } /* Amarelo */
+.btn-reservar { background-color: #17a2b8; } /* Azul claro/ciano */
+.btn-atribuir { background-color: #007bff; } /* Azul primário */
+.btn-deletar {
+    background-color: #6c757d; /* Cinza escuro */
+    margin-left: auto; /* Joga o botão para a direita */
+}
+
+.mesa-cliente {
+    font-size: 14px;
+    font-style: italic;
+    color: #555;
+    margin-top: 10px;
+}
+
+/* --- Estilos da Página da Fila --- */
+.fila-container {
+    padding: 20px 40px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.fila-container h1 {
+    margin-bottom: 25px;
+}
+
+.fila-item {
+    background-color: #fff;
+    padding: 15px 25px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.fila-info {
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.fila-info .posicao {
+    font-size: 20px;
+    font-weight: bold;
+    color: #007bff;
+}
+
+.fila-info .nome {
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.fila-info .grupo {
+    color: #6c757d;
+}
+
+.fila-tempo strong {
+    font-size: 18px;
+}
+
+.fila-actions {
+    display: flex;
+    gap: 10px;
+}
+
+/* --- Estilos do Formulário de Adicionar Mesa --- */
+.add-mesa-container {
+    background-color: #e9ecef;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+}
+
+/* O formulário fica escondido por padrão */
+#add-mesa-form {
+    display: none;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 500px;
+    margin-top: 15px;
+}
+
+#add-mesa-form.visible {
+    display: flex; /* Fica visível quando tem a classe 'visible' */
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.form-group input {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-primary {
+    background-color: #007bff;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.btn-secondary {
+    background-color: #6c757d;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.test-form-container {
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+    padding: 20px;
+    border-radius: 8px;
+    margin-top: 25px;
+    margin-bottom: 25px;
+}
+.test-form-container h3 {
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+#fila-test-form {
+    display: flex;
+    gap: 15px;
+    align-items: flex-end;
+}
+
+
+
+/* --- Estilos da Barra de Notificação Dinâmica (Ajustado) --- */
+.notification-bar {
+    /* Propriedades da caixa que você gostou */
+    width: 600px;
+    height: 30px; 
+    background-color: #e9ecef;
+    padding: 10px 20px;
+    border-radius: 20px;
+    overflow: hidden;
+    white-space: nowrap;
+    
+    /* --- NOVAS REGRAS PARA ALINHAMENTO E TAMANHO --- */
+    font-size: 20px; /* TEXTO BEM MAIOR (o dobro seria muito grande para a caixa) */
+    font-weight: 500;  /* Deixa a letra um pouco mais cheia */
+    display: flex;         /* Ativa o modo Flexbox para controle de alinhamento */
+    align-items: center;   /* Centraliza o texto perfeitamente na vertical (faz a letra 'subir') */
+}
+
+
+
+
+
+/* --- Estilos da Central de Interações --- */
+.interacoes-container {
+    padding: 20px 40px;
+}
+
+.interacoes-layout {
+    display: flex;
+    gap: 30px;
+    margin-top: 25px;
+}
+
+.interacoes-sidebar {
+    flex: 1; /* Ocupa 1/3 do espaço */
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    align-self: flex-start; /* Alinha ao topo */
+}
+
+.interacoes-sidebar h3 {
+    margin-top: 0;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+
+.cliente-item {
+    padding: 10px 0;
+    border-bottom: 1px solid #f0f0f0;
+    display: flex;
+    justify-content: space-between;
+}
+
+
+.cliente-lista {
+    max-height: 500px; /* Define uma altura máxima (aprox. 11-12 itens) */
+    overflow-y: auto;  /* Adiciona uma barra de rolagem vertical APENAS se o conteúdo ultrapassar a altura máxima */
+}
+
+.cliente-item:last-child {
+    border-bottom: none;
+}
+
+.cliente-item span {
+    color: #6c757d;
+    font-size: 14px;
+}
+
+.interacoes-main {
+    flex: 2; /* Ocupa 2/3 do espaço */
+}
+
+.word-cloud-placeholder {
+    background-color: #fff;
+    border-radius: 8px;
+    padding: 40px;
+    text-align: center;
+    color: #6c757d;
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border: 2px dashed #ccc;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.word-cloud-placeholder span {
+    font-style: italic;
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+.interacoes-main h3 {
+    margin-top: 30px;
+}
+
+.metricas-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    text-align: center;
+}
+
+.metrica-card {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.metrica-card h4 {
+    margin: 0 0 10px 0;
+    color: #007bff;
+}
+
+.metrica-card p {
+    margin: 0;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+
+
+
+
+/* --- Estilos do Menu de Garçons --- */
+.garcons-container {
+    padding: 20px 40px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.garcons-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 25px;
+    background-color: #fff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.garcons-table th, .garcons-table td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+}
+
+.garcons-table th {
+    background-color: #f8f9fa;
+    font-weight: 600;
+}
+
+.garcons-table tbody tr:hover {
+    background-color: #f1f1f1;
+}
+
+.actions-cell {
+    display: flex;
+    gap: 10px;
+}
+
+.action-btn-small {
+    padding: 5px 10px;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.btn-edit {
+    background-color: #17a2b8; /* Ciano */
+}
+/* A classe .btn-deletar já existe e será reutilizada */
+
+
+
+
+
+.status-select {
+    padding: 5px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    background-color: #fff;
+}
+
+
+
+
+.table-container {
+    max-height: 500px; /* Altura para aprox. 10 linhas + cabeçalho */
+    overflow-y: auto;  /* Adiciona a barra de rolagem vertical apenas quando necessário */
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.garcons-table {
+    margin-top: 0; /* Remove a margem que tínhamos antes, já que agora está dentro de um container */
+    border: none; /* A borda agora está no container */
+    box-shadow: none; /* A sombra agora está no container */
+}
+
+
+
+
+
+/* --- Estilos do Menu Promocional --- */
+.promocoes-container {
+    padding: 20px 40px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+
+
+
+/* --- Estilos da Página de Relatórios --- */
+.relatorios-container {
+    padding: 20px 40px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.relatorios-container p {
+    font-size: 18px;
+    color: #555;
+    margin-bottom: 30px;
+}
+
+.relatorios-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 25px;
+}
+
+.report-card {
+    background-color: #fff;
+    border-radius: 8px;
+    padding: 25px;
+    text-decoration: none;
+    color: inherit;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    transition: transform 0.2s, box-shadow 0.2s;
+    border-left: 5px solid #007bff;
+}
+
+.report-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+}
+
+.report-card h3 {
+    margin-top: 0;
+    color: #007bff;
+}
+
+.report-card p {
+    font-size: 16px;
+    line-height: 1.5;
+    margin-bottom: 0;
+}
+
+.report-card.disabled {
+    border-left-color: #6c757d;
+    background-color: #f8f9fa;
+    cursor: not-allowed;
+}
+
+.report-card.disabled:hover {
+    transform: none;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.report-card.disabled h3 {
+    color: #6c757d;
+}
+
+
+
+
+/* --- Estilos do Formulário de Relatório Personalizado --- */
+#form-personalizado {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.form-group-relatorio {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group-relatorio label {
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.form-group-relatorio input[type="date"] {
+    padding: 8px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    font-family: inherit;
+}
+
+
+
+
+/* --- Estilos para os Ícones de Redes Sociais no Header (VERSÃO FINAL) --- */
+.social-links {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.social-links a {
+    display: inline-block; /* Garante que o link se comporte como um bloco */
+    line-height: 0; /* Remove qualquer espaçamento extra de linha */
+}
+
+.social-links a img {
+    width: 28px !important;  /* Força o tamanho de 28px de largura */
+    height: 28px !important; /* Força o tamanho de 28px de altura */
+    object-fit: cover;
+    transition: transform 0.2s ease;
+}
+
+.social-links a img:hover {
+    transform: scale(1.1);
+}
+
+
+
+
+/* Adicionar no final de front/styles.css */
+
+/* --- Estilos da Página Unificada de Garçons --- */
+.garcons-page-layout {
+    display: flex;
+    gap: 25px;
+    margin-top: 25px;
+}
+
+.garcons-list-panel {
+    flex: 1;
+    min-width: 350px;
+    max-width: 400px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    align-self: flex-start;
+}
+
+.garcons-list-header {
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.garcons-list-header h3 { margin: 0; }
+
+.garcon-item {
+    padding: 15px;
+    border-bottom: 1px solid #f0f0f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.garcon-item:last-child { border-bottom: none; }
+
+.garcon-item-info { cursor: pointer; }
+.garcon-item-info strong { display: block; font-size: 16px; }
+.garcon-item-info span { font-size: 13px; color: #6c757d; }
+
+.garcon-item-actions { display: flex; gap: 10px; }
+.garcon-item-actions button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+    font-size: 16px;
+    line-height: 1;
+}
+
+.garcon-item.selected { background-color: #e9ecef; }
+
+/* --- Chat Panel --- */
+.chat-panel {
+    flex: 2;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+}
+
+#chat-welcome-message {
+    padding: 50px;
+    text-align: center;
+    color: #6c757d;
+    justify-content: center;
+    align-items: center;
+}
+
+.chat-header {
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.chat-messages {
+    flex-grow: 1;
+    padding: 15px;
+    overflow-y: auto;
+    max-height: 500px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.chat-bubble {
+    padding: 10px 15px;
+    border-radius: 18px;
+    max-width: 70%;
+    line-height: 1.5;
+}
+
+.chat-bubble.enviada {
+    background-color: #007bff;
+    color: white;
+    align-self: flex-end;
+    border-bottom-right-radius: 4px;
+}
+
+.chat-bubble.recebida {
+    background-color: #e9ecef;
+    color: #333;
+    align-self: flex-start;
+    border-bottom-left-radius: 4px;
+}
+
+.chat-input-form {
+    padding: 15px;
+    border-top: 1px solid #eee;
+    display: flex;
+    gap: 10px;
+}
+
+.chat-input-form input {
+    flex-grow: 1;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+}
+
+/* --- Estilos do Modal (Formulário Pop-up) --- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+    display: none; /* Escondido por padrão */
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-overlay.visible {
+    display: flex; /* Mostra o modal */
+}
+
+.modal-content {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    width: 100%;
+    max-width: 500px;
+}
+
+
+
+
+/* bolinha de status online
+
+/* --- Estilos do Indicador de Status do Garçom --- */
+.status-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 8px;
+    background-color: #6c757d; /* Cor padrão (cinzento) */
+}
+
+.status-dot.ativo {
+    background-color: #28a745; /* Verde para 'Trabalhando' */
+}
+
+.status-dot.folga {
+    background-color: #ffc107; /* Amarelo para 'Folga' */
+}
+
+.status-dot.férias {
+    background-color: #17a2b8; /* Ciano para 'Férias' */
+}
+
+
+
+.status-dot.desativado {
+    background-color: #dc3545; /* Vermelho para 'Desativado' */
+}
